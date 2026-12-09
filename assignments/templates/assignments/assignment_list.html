@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>課題一覧 | 課題管理アプリ</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .add-button, .edit-button {
+            display: inline-block;
+            padding: 10px 16px;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .add-button {
+            background: #2563eb;
+            margin-top: 10px;
+        }
+
+        .edit-button {
+            background: #16a34a;
+        }
+        .delete-button {
+            background: #dc2626;
+            display: inline-block;
+            padding: 10px 16px;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-left: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f5f9;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>課題一覧</h1>
+
+        <p>ログイン中：{{ request.user.username }}</p>
+
+        <a href="{% url 'assignment_create' %}" class="add-button">
+            ＋ 課題を登録する
+        </a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>課題名</th>
+                    <th>締切日</th>
+                    <th>重要度</th>
+                    <th>状態</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for assignment in assignments %}
+                <tr>
+                    <td>{{ assignment.title }}</td>
+                    <td>{{ assignment.deadline }}</td>
+                    <td>{{ assignment.importance }}</td>
+                    <td>
+                        {% if assignment.completed %}
+                            完了
+                        {% else %}
+                            未完了
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'assignment_update' assignment.pk %}"
+                        class="edit-button">
+                            編集
+                        </a>
+
+                        <a href="{% url 'assignment_delete' assignment.pk %}"
+                        class="delete-button">
+                            削除
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        まだ課題が登録されていません。
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

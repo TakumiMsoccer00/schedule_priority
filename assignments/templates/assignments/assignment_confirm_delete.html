@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>課題削除 | 課題管理アプリ</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 80px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .delete-button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .back {
+            display: inline-block;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>課題の削除</h1>
+
+        <p>次の課題を削除してもよろしいですか？</p>
+
+        <p><strong>{{ assignment.title }}</strong></p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="delete-button">
+                削除する
+            </button>
+
+            <a href="{% url 'assignment_list' %}" class="back">
+                キャンセル
+            </a>
+        </form>
+    </div>
+</body>
+</html>
